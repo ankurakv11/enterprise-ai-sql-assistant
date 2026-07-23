@@ -5,7 +5,6 @@ from app.schema.inspector import inspect_database
 
 
 def export_schema():
-
     schema = inspect_database()
 
     output_dir = Path("schema")

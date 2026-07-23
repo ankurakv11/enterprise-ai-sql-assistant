@@ -1,14 +1,9 @@
-from sqlalchemy import Column
-from sqlalchemy import ForeignKey
-from sqlalchemy import Integer
-from sqlalchemy import Numeric
-from sqlalchemy import String
+from sqlalchemy import Column, ForeignKey, Integer, Numeric, String
 
 from app.database.base import Base
 
 
 class Product(Base):
-
     __tablename__ = "products"
 
     product_id = Column(Integer, primary_key=True)

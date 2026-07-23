@@ -1,13 +1,9 @@
-from sqlalchemy import Column
-from sqlalchemy import Date
-from sqlalchemy import Integer
-from sqlalchemy import String
+from sqlalchemy import Column, Date, Integer, String
 
 from app.database.base import Base
 
 
 class Customer(Base):
-
     __tablename__ = "customers"
 
     customer_id = Column(Integer, primary_key=True)

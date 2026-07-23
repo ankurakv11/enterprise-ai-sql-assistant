@@ -1,4 +1,5 @@
 from sqlalchemy import create_engine, inspect, text
+
 from app.config import settings
 from app.connectors.base import DatabaseConnector
 

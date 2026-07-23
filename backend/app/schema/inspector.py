@@ -6,13 +6,11 @@ from app.database.db import engine
 
 
 def inspect_database():
-
     inspector = inspect(engine)
 
     schema = {}
 
     for table in inspector.get_table_names():
-
         columns = inspector.get_columns(table)
 
         pk = inspector.get_pk_constraint(table)
@@ -32,7 +30,6 @@ def inspect_database():
 
 
 if __name__ == "__main__":
-
     db_schema = inspect_database()
 
     print(json.dumps(db_schema, indent=4, default=str))

@@ -1,7 +1,6 @@
 import os
 
 from dotenv import load_dotenv
-
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
@@ -15,21 +14,12 @@ DATABASE_URL = (
     f"{os.getenv('DB_NAME')}"
 )
 
-engine = create_engine(
-    DATABASE_URL,
-    echo=False,
-    pool_pre_ping=True
-)
+engine = create_engine(DATABASE_URL, echo=False, pool_pre_ping=True)
 
-SessionLocal = sessionmaker(
-    autoflush=False,
-    autocommit=False,
-    bind=engine
-)
+SessionLocal = sessionmaker(autoflush=False, autocommit=False, bind=engine)
 
 
 def get_db():
-
     db = SessionLocal()
 
     try:
@@ -40,7 +30,5 @@ def get_db():
 
 
 if __name__ == "__main__":
-
     with engine.connect():
-
         print("Database Connected Successfully")

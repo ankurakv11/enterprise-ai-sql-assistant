@@ -12,7 +12,7 @@ class KnowledgeEnricher:
         return f"Stores information related to {table_name.replace('_', ' ')}."
 
     def enrich(self):
-        with open(self.schema_file, "r") as f:
+        with open(self.schema_file) as f:
             schema = json.load(f)
 
         knowledge = []
@@ -28,9 +28,7 @@ class KnowledgeEnricher:
                 {
                     "table": table_name,
                     "purpose": self.infer_purpose(table_name),
-                    "columns": [
-                        col["name"] for col in table_info.get("columns", [])
-                    ],
+                    "columns": [col["name"] for col in table_info.get("columns", [])],
                     "primary_key": table_info.get("primary_key", {}),
                     "relationships": relationships,
                     "sample_questions": [],
