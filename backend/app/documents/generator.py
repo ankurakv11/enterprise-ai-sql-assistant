@@ -31,7 +31,11 @@ Typical Questions:
 """
 
             docs.append(
-                {"id": table["table"], "text": text.strip(), "metadata": {"table": table["table"]}}
+                {
+                    "id": table["table"],
+                    "text": text.strip(),
+                    "metadata": {"table": table["table"]},
+                }
             )
 
         with open(self.output_file, "w") as f:

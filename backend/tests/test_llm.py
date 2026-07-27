@@ -6,4 +6,4 @@ def test_llm_connection():
 
     response = llm.generate("Reply with exactly: Enterprise AI SQL Assistant")
 
-    assert "Enterprise AI SQL Assistant" in response
+    assert response.strip() == "Enterprise AI SQL Assistant"
